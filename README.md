@@ -141,6 +141,16 @@ has not been performed.
 - `tools/compare_tim.py`: matched TIM sweep merger and comparison plot
 - `data/`: numerical outputs and plots
 
+## Future directions / restart
+
+- **Activation:** resume only for an explicitly approved INT-2 study with
+  measured workload-power inputs; no coupled device/workload result exists.
+- **Next artifact:** a coupled study that drives identical thermal scenarios
+  with the same measured workload power, preserving scenario parameters and
+  input provenance.
+- **First gate:** the existing analytic-limit, energy-balance, and host/GPU
+  field tests, followed by energy-balance checks on every matched scenario.
+
 ## Model limits
 
 The model covers steady-state 2D conduction with a uniform TIM conductivity.
