@@ -12,7 +12,10 @@ hot-spot movement that a 1D model cannot capture.
 ## Verification
 
 - In the laterally uniform 1D limit, the temperature profile matches the
-  series-resistance/parabolic solution within discretization error.
+  series-resistance/parabolic solution within the Jacobi stopping tolerance.
+  The residual difference is iteration slack, not discretization error: a
+  direct sparse solve of the same discrete system matches the analytic value
+  to 4.3e-11 K at h=0.05 mm.
 - Integrated outward heat flux equals total input power within 1%.
 - Convergence is reported as max |Delta T| per iteration with a 1e-6 K
   threshold; non-convergence returns a nonzero status.
@@ -22,7 +25,7 @@ hot-spot movement that a 1D model cannot capture.
 
 Recorded 2026-10-11 with CUDA 13.2 on an RTX 5060 Laptop GPU (`sm_120`). The
 grid has 600 x 36 cells with h=0.05 mm. Host and GPU use the same FP64 Jacobi
-iteration. CTest passes 1/1 with ten checks and takes about 14 seconds.
+iteration. The correctness pass expanded CTest to sixteen checks in one target.
 
 - 1D analytic limit, with the die widened to 30 mm, 100 W compute power, and HBM
   off: T_max=391.4200 K versus 391.4234 K analytic, an error of 0.0047%.
@@ -42,13 +45,16 @@ only initial guesses because HBM power stays fixed. Cold re-solves at 25 W and
 Least-squares sweep slopes are 2.15 K/W for the compute die and 0.72 K/W for
 HBM; endpoint secants are 2.14 and 0.68 K/W. The curves are piecewise linear
 because the maximum is taken over cells and the argmax cell changes. Below about
-43 W, the HBM hot cell is its own center and its curve is nearly flat. At higher
-compute power, the hottest HBM cell faces the compute die and the slope rises to
-0.79 K/W.
+43 W, the HBM hot cell sits near the middle of its footprint and its curve is
+nearly flat. At higher compute power, the hottest HBM cell faces the compute die
+and the slope rises to 0.79 K/W.
 
 Below about 40 W compute power, HBM is the package hot spot: at 25 W, HBM reaches
 404 K while the compute die reaches 376 K. This follows from the fixed 20 W HBM
-source and its low effective conductivity, 0.020 W/(mm·K).
+source and its low effective conductivity, 0.020 W/(mm·K). At 25 W the HBM hot
+cell sits at x=4.275 mm, toward the domain edge from the footprint center, on a
+plateau flat to 0.05 K over x=3.9-4.7 mm. At 150 W the hottest HBM cell is at
+x=8.975 mm, the footprint edge facing the compute die.
 
 The default artifacts are `data/field_100W.csv`,
 `data/field_reference_100W.csv`, `data/sweep.csv`, `data/heatmap_100W.png`, and

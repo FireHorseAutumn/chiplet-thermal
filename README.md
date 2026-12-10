@@ -22,11 +22,11 @@ Artifacts include the [default heat map](data/heatmap_100W.png), [power sweep](d
 
 The default calculation uses a 600 x 36 grid at 0.05 mm spacing on an RTX 5060 Laptop with CUDA 13.2. Host and GPU execute the same FP64 Jacobi iteration.
 
-- The 1D analytic-limit result is 391.4200 K versus 391.4234 K analytic: 0.0047% error.
+- The 1D analytic-limit result is 391.4200 K versus 391.4234 K analytic: 0.0047% difference. A direct sparse solve attributes this residual to Jacobi stopping slack, not discretization error.
 - Default energy balance is 120.000000 W input versus 119.99963 W outward flux: 0.0003% residual.
 - Host/GPU field difference is 3.1e-5 K in the 1D case and 5.0e-10 K in the default 2D case.
 - The indium 100 W host/GPU field difference is 2.99e-5 K.
-- CTest covers analytic limits, energy balance, nondefault TIM conductivity, and fresh-GPU/preserved-host field regression.
+- CTest covers analytic limits, energy balance, nondefault TIM conductivity, fresh-GPU/preserved-host field regression, input validation, argument ordering, and exact iteration caps. Sixteen checks pass in one CTest target.
 
 The preserved indium fields, scenario parameters, hashes, convergence records, and reproduction commands are in `data/tim_indium_100W/MANIFEST.md`.
 
@@ -63,3 +63,7 @@ The GPU source uses the HIP API through `include/hip_shim.h`. Numerical results 
 The 2D slice carries each die's full power through 1 mm of unit depth. That raises areal power density and absolute temperatures relative to a real 3D package. Use the Kelvin values for comparisons inside the model, not as production-node predictions.
 
 Convection, transient response, 3D geometry, per-layer TIM stacks, contact resistance, warpage, and liquid-cooling correlations are not modeled.
+
+## Future work
+
+A coupled workload/thermal study needs measured workload-power inputs and identical thermal scenarios. Preserve scenario parameters and input provenance, and check energy balance on every matched scenario.
