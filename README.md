@@ -58,10 +58,8 @@ The GPU source uses the HIP API through `include/hip_shim.h`. Numerical results 
 - `src/thermal_batched.cu`: HIP-API GPU solver.
 - `data/`: fields, sweeps, plots, and preserved evidence.
 
-## Model limits and restart
+## Model limits
 
 The 2D slice carries each die's full power through 1 mm of unit depth. That raises areal power density and absolute temperatures relative to a real 3D package. Use the Kelvin values for comparisons inside the model, not as production-node predictions.
 
 Convection, transient response, 3D geometry, per-layer TIM stacks, contact resistance, warpage, and liquid-cooling correlations are not modeled.
-
-The next study is deferred until measured workload-power inputs are explicitly approved. Drive identical thermal scenarios with those inputs, preserve their provenance, and require the existing analytic, energy-balance, and host/GPU field gates before comparing scenarios.
