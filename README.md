@@ -85,6 +85,12 @@ python3 tools/compare_tim.py
 - `tools/compare_tim.py`: matched TIM sweep merger and comparison plot
 - `data/`: numerical outputs and plots
 
+## Future work
+
+A coupled workload/thermal study needs measured workload-power inputs and
+identical thermal scenarios. Preserve scenario parameters and input provenance,
+and check energy balance on every matched scenario.
+
 ## Deeper reading
 
 - `docs/RUNGS.md`: the full record: every verification, the sweep
